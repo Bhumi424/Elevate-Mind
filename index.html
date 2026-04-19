@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Elevate Mind 🧠 | Mental State Check</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .bg-animation::after {
+            content: '';
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite reverse;
+            top: 80%;
+            right: 20%;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        header {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            padding: 20px 0;
+            position: relative;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #fff, #f8f8f8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: #4ecdc4;
+            transform: translateY(-2px);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 0 20px;
+            min-height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        #category {
+            text-align: center;
+        }
+
+        #category h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            background: linear-gradient(45deg, #fff, #e0e0e0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .category-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            padding: 30px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .category-card:hover::before {
+            left: 100%;
+        }
+
+        .category-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+            border-color: #4ecdc4;
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .category-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: white;
+            font-weight: 600;
+        }
+
+        .category-card p {
+            color: rgba(255,255,255,0.8);
+            font-size: 1rem;
+        }
+
+        #quiz {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 50px;
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        #question {
+            font-size: 1.8rem;
+            color: white;
+            margin-bottom: 40px;
+            line-height: 1.5;
+            font-weight: 500;
+        }
+
+        .answer-btn {
+            width: 100%;
+            margin: 15px 0;
+            padding: 20px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            background: linear-gradient(45deg, rgba(255,255,255,0.2), rgba(255,255,255,0.1));
+            color: white;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .answer-btn:hover {
+            background: linear-gradient(45deg, rgba(78,205,196,0.4), rgba(255,107,107,0.4));
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4ecdc4, #ff6b6b);
+            border-radius: 10px;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        #result {
+            text-align: center;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 60px 40px;
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        #result::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #ffd700, #ffed4e, #ffd700);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+
+        #result h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            background: linear-gradient(45deg, #fff, #e0e0e0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .result-score {
+            font-size: 4.5rem;
+            font-weight: 800;
+            margin: 20px 0;
+            background: linear-gradient(45deg, #4ecdc4, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(255,255,255,0.5);
+        }
+
+        #feedback {
+            font-size: 1.4rem;
+            line-height: 1.7;
+            color: #FFD700 !important;
+            margin: 30px 0;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            background: rgba(255, 215, 0, 0.1);
+            padding: 25px;
+            border-radius: 20px;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.2), inset 0 0 20px rgba(255, 255, 255, 0.1);
+            font-weight: 500;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .feedback-title {
+            display: block;
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            background: linear-gradient(45deg, #FFD700, #FFED4E);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .result-actions {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .action-btn {
+            padding: 15px 30px;
+            font-size: 1rem;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #4ecdc4, #44a08d);
+            color: white;
+            box-shadow: 0 10px 25px rgba(78, 205, 196, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(45deg, rgba(255,255,255,0.2), rgba(255,255,255,0.1));
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .action-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .nav-links {
+                gap: 20px;
+            }
+            .category-grid {
+                grid-template-columns: 1fr;
+            }
+            #quiz, #result {
+                padding: 30px 20px;
+                margin: 20px;
+            }
+            .result-score {
+                font-size: 3.5rem;
+            }
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255,255,255,0.3);
+            border-top: 5px solid #4ecdc4;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-animation"></div>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-brain"></i>
+                <h1>Elevate Mind</h1>
+            </div>
+            <nav class="nav-links">
+                <a id="homeBtnHeader"><i class="fas fa-home"></i> Home</a>
+                <a id="restartBtnHeader"><i class="fas fa-redo"></i> Restart</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+        <p style="color: white;">Analyzing your mental state...</p>
+    </div>
+
+    <!-- Category Selection Screen -->
+    <div class="container" id="category">
+        <h2><i class="fas fa-heartbeat"></i> Mental State Check</h2>
+        <div class="category-grid">
+            <div class="category-card" data-type="mood">
+                <div class="category-icon"><i class="fas fa-heart-broken"></i></div>
+                <h3>Emotional Health</h3>
+                <p>Check your emotional resilience & mood patterns</p>
+            </div>
+            <div class="category-card" data-type="placement">
+                <div class="category-icon"><i class="fas fa-briefcase"></i></div>
+                <h3>Career Readiness</h3>
+                <p>Professional mindset & career anxiety check</p>
+            </div>
+            <div class="category-card" data-type="education">
+                <div class="category-icon"><i class="fas fa-graduation-cap"></i></div>
+                <h3>Academic Performance</h3>
+                <p>Learning stress & academic mental load</p>
+            </div>
+            <div class="category-card" data-type="gaming">
+                <div class="category-icon"><i class="fas fa-gamepad"></i></div>
+                <h3>Gaming Habits</h3>
+                <p>Digital balance & mental focus assessment</p>
+            </div>
+            <div class="category-card" data-type="social">
+                <div class="category-icon"><i class="fas fa-users"></i></div>
+                <h3>Social Intelligence</h3>
+                <p>Social anxiety & connection quality check</p>
+            </div>
+            <div class="category-card" data-type="health">
+                <div class="category-icon"><i class="fas fa-heartbeat"></i></div>
+                <h3>Physical Wellness</h3>
+                <p>Energy, sleep & lifestyle mental impact</p>
+            </div>
+            <div class="category-card" data-type="confidence">
+                <div class="category-icon"><i class="fas fa-crown"></i></div>
+                <h3>Self-Confidence</h3>
+                <p>Self-worth & imposter syndrome evaluation</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz Screen -->
+    <div class="container" id="quiz" style="display: none;">
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress"></div>
+        </div>
+        <h2 id="question"></h2>
+        <button class="answer-btn" data-val="1"><i class="fas fa-times-circle"></i> Never / Rarely</button>
+        <button class="answer-btn" data-val="2"><i class="fas fa-clock"></i> Sometimes</button>
+        <button class="answer-btn" data-val="3"><i class="fas fa-check-circle"></i> Often / Always</button>
+    </div>
+
+    <!-- Result Screen -->
+    <div class="container" id="result" style="display: none;">
+        <h2><i class="fas fa-chart-line"></i> Your Mental State Report</h2>
+        <div class="result-score" id="score-display"></div>
+        <div id="feedback"></div>
+        <div class="result-actions">
+            <button class="action-btn btn-primary" id="newAssessmentBtn">
+                <i class="fas fa-redo"></i> New Assessment
+            </button>
+            <button class="action-btn btn-secondary" id="homeFromResultBtn">
+                <i class="fas fa-home"></i> Change Category
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // ======================== EXTENSIVE QUESTION BANK (Mental State Focus) ========================
+        const QUESTION_BANK = {
+            mood: [
+                "I feel sad or hopeless without a clear reason.",
+                "I feel emotionally exhausted even after resting.",
+                "I've lost interest in things I used to enjoy.",
+                "I feel disconnected from people around me.",
+                "My emotions feel too intense for the situation.",
+                "I keep thinking about negative events from the past.",
+                "My mood changes suddenly and affects my day.",
+                "I feel numb or emotionally flat.",
+                "Negative thoughts about myself run through my mind.",
+                "I cry more often than I used to.",
+                "I avoid responsibilities when I feel low.",
+                "I get irritated easily and it affects my relationships.",
+                "I feel guilty about small mistakes for too long.",
+                "Emotional tiredness makes it hard to decide things.",
+                "Daily stress feels overwhelming to me.",
+                "My mood is different almost every day.",
+                "I don't understand what I'm feeling most of the time.",
+                "Past painful memories pop up uninvited.",
+                "I need others to validate my emotions constantly.",
+                "My appetite or sleep changes with my mood.",
+                "I feel anxious before calls or meetings.",
+                "I get angry suddenly and it surprises me.",
+                "I feel empty inside for hours.",
+                "Small problems ruin my entire day.",
+                "I avoid looking at myself in the mirror.",
+                "Stress gives me physical symptoms like headaches.",
+                "I feel like I'm a burden to others.",
+                "I can't feel happy even when good things happen.",
+                "Emotional triggers make me shut down.",
+                "I use food, gaming or scrolling to escape feelings."
+            ],
+            placement: [
+                "Job interviews make me extremely anxious.",
+                "I feel unprepared for technical interviews.",
+                "I compare my career progress with peers negatively.",
+                "Family pressure about my career stresses me out.",
+                "I don't know if my skills match market needs.",
+                "Mock interviews show I need a lot of improvement.",
+                "I struggle to explain my strengths confidently.",
+                "My resume doesn't reflect my true potential.",
+                "I'm confused about which companies to target.",
+                "Networking feels stressful and fake.",
+                "Not hearing back from jobs makes me anxious.",
+                "Thinking about salary negotiation scares me.",
+                "My LinkedIn profile feels outdated or weak.",
+                "I struggle to tell stories in interviews.",
+                "I feel my skills are behind what jobs ask for.",
+                "Career counselors say I need more preparation.",
+                "Choosing a specialization feels paralyzing.",
+                "I don't follow industry trends enough.",
+                "My portfolio doesn't stand out.",
+                "Fear of rejection stops me from applying.",
+                "I feel underqualified even when I match criteria.",
+                "Interviewers seem bored during my answers.",
+                "I have no clear backup career plan.",
+                "Job hunting drains my energy every day.",
+                "I avoid applying to challenging roles.",
+                "My online presence has unprofessional elements.",
+                "I freeze at 'Tell me about yourself'.",
+                "I don't have a career mentor.",
+                "Researching companies feels overwhelming.",
+                "I have no system to track job applications."
+            ],
+            education: [
+                "My workload is more than I can handle.",
+                "I can't focus for more than 25 minutes while studying.",
+                "Exams give me physical anxiety symptoms.",
+                "I delay important academic work repeatedly.",
+                "I feel behind in understanding core subjects.",
+                "My grades have been dropping over time.",
+                "Group projects stress me out a lot.",
+                "I cram before exams instead of studying regularly.",
+                "My notes don't help me review effectively.",
+                "Math or complex problems feel impossible.",
+                "Programming assignments take me too long.",
+                "Reading and analyzing literature feels overwhelming.",
+                "Lab reports or documentation stress me out.",
+                "I miss assignment deadlines often.",
+                "Comparing with peers makes me anxious.",
+                "Study groups don't feel productive for me.",
+                "When I self-test, I realize I don't know much.",
+                "I have to read textbooks multiple times to understand.",
+                "My time management systems always fail.",
+                "I feel I might be put on academic probation.",
+                "I zone out in first 15 minutes of lecture.",
+                "Visiting office hours feels intimidating.",
+                "I rarely apply feedback from professors.",
+                "I have no clear study schedule before exams.",
+                "I suspect I might have an undiagnosed learning issue.",
+                "I sacrifice sleep to finish homework.",
+                "I never finish online courses I start.",
+                "Citation and referencing rules confuse me.",
+                "Exam anxiety makes my mind go blank.",
+                "I avoid tough courses to protect my GPA."
+            ],
+            gaming: [
+                "I game 4+ hours daily affecting other duties.",
+                "I choose gaming over work or study.",
+                "Gaming makes me sleep less than 6 hours.",
+                "I feel uncomfortable if I can't game.",
+                "I play games instead of social or health activities.",
+                "Game notifications make me check compulsively.",
+                "I spend real money on in-game items excessively.",
+                "Weekend gaming sessions last over 12 hours.",
+                "I skip meals while gaming.",
+                "My posture has worsened due to gaming.",
+                "I isolate myself more when I game a lot.",
+                "My grades dropped as gaming increased.",
+                "I feel withdrawal symptoms without games.",
+                "Game ranks matter more than real goals.",
+                "I research game strategies more than career skills.",
+                "Family fights happen because of my gaming time.",
+                "I need validation from gaming communities.",
+                "I manage multiple gaming platforms at once.",
+                "Gaming expenses exceed my budget.",
+                "I have wrist or back pain from gaming.",
+                "I hide how many hours I actually game.",
+                "Real life feels less rewarding than game achievements.",
+                "I think about gaming during classes or work.",
+                "I've canceled plans to game with friends.",
+                "Gaming is my main way to handle stress.",
+                "I feel empty when I'm not gaming.",
+                "My sleep schedule revolves around game events.",
+                "I've lied about my gaming time.",
+                "I've stopped exercising because of gaming.",
+                "I skip showers or hygiene during long gaming sessions."
+            ],
+            social: [
+                "I feel left out even when I'm with people.",
+                "I avoid social events due to anxiety.",
+                "I overthink conversations for hours afterward.",
+                "I feel judged by others constantly.",
+                "Approaching new people feels terrifying.",
+                "Small talk feels painfully awkward.",
+                "Group settings make me self-conscious.",
+                "I rehearse what to say before talking.",
+                "Fear of rejection stops me from making friends.",
+                "Socializing drains my energy completely.",
+                "Networking events give me panic symptoms.",
+                "I avoid eye contact during conversations.",
+                "I stay quiet in group decisions.",
+                "I feel invisible in social gatherings.",
+                "I avoid conflict even when I should speak up.",
+                "I apologize too much for normal things.",
+                "Social media makes me feel worse about myself.",
+                "Phone calls give me anxiety.",
+                "I struggle with turn-taking in conversations.",
+                "Public speaking terrifies me.",
+                "I don't know how to end conversations gracefully.",
+                "My voice shakes when I speak in groups.",
+                "I assume people dislike me without proof.",
+                "Compliments make me uncomfortable.",
+                "I have no close friends to confide in.",
+                "Starting romantic relationships feels impossible.",
+                "Icebreaker activities in class/work stress me.",
+                "I often misinterpret jokes as insults.",
+                "Handshakes or hugs from others feel alarming.",
+                "I avoid asking for help fearing rejection."
+            ],
+            health: [
+                "My sleep time varies by more than 2 hours daily.",
+                "I feel tired even after sleeping 7+ hours.",
+                "I skip meals 3+ times a week.",
+                "I use screens right up until bedtime.",
+                "I exercise less than 150 minutes per week.",
+                "I drink less than 2 liters of water daily.",
+                "I stress-eat often.",
+                "My screen time exceeds 8 hours outside work.",
+                "I have posture problems from sitting.",
+                "I depend on caffeine to function.",
+                "I might have Vitamin D deficiency.",
+                "Stress gives me digestive issues.",
+                "I get headaches more than 3 times a week.",
+                "My muscles feel tense most of the time.",
+                "Allergies affect what I can eat.",
+                "I haven't had a medical checkup in over a year.",
+                "Mental tiredness comes before physical tiredness.",
+                "I sit for 8+ hours without moving much.",
+                "My breathing feels shallow when stressed.",
+                "It takes me long to recover after exercise.",
+                "I wake up feeling unrefreshed.",
+                "I have joint pain unusual for my age.",
+                "I use phone or laptop in bed every night.",
+                "I feel heart palpitations at rest.",
+                "I have no regular exercise routine.",
+                "More than half my diet is processed food.",
+                "I ignore thirst until I'm very dry.",
+                "I skip brushing teeth when busy.",
+                "I've gained or lost 10+ lbs unintentionally recently.",
+                "I experience brain fog for hours."
+            ],
+            confidence: [
+                "I doubt my abilities even when I'm skilled.",
+                "Fear of failure stops me from trying new things.",
+                "Comparing myself to others lowers my self-esteem.",
+                "I avoid new experiences due to uncertainty.",
+                "I feel like an imposter at work or school.",
+                "Praise feels undeserved or temporary.",
+                "I blame myself for failures but credit luck for success.",
+                "Leadership roles make me doubt myself.",
+                "Public recognition feels embarrassing not proud.",
+                "I imagine failing before starting tasks.",
+                "Career growth seems beyond my ability.",
+                "Peers' success makes me feel inadequate.",
+                "I need constant reassurance before decisions.",
+                "Praising myself feels fake.",
+                "Past mistakes dominate how I see myself.",
+                "I avoid risks even when odds are good.",
+                "My body language shows low confidence.",
+                "Interview prep focuses only on my weaknesses.",
+                "I let others decide even when I know better.",
+                "My goals are too conservative.",
+                "I downplay my achievements when introduced.",
+                "My voice gets quiet when I share opinions.",
+                "I compare my worst to others' best.",
+                "Starting new hobbies scares me due to judgment.",
+                "I need alcohol or substances to feel confident socially.",
+                "I rarely speak up in meetings or class.",
+                "Negative feedback stays in my mind for days.",
+                "I don't feel I deserve my current position.",
+                "I apologize for things outside my control.",
+                "I feel like a fraud who will be exposed."
+            ]
+        };
+
+        // App state
+        let currentQuestions = [];
+        let currentIdx = 0;
+        let totalScore = 0;
+        let activeType = "";
+
+        function getRandomQuestions(category) {
+            const pool = QUESTION_BANK[category];
+            if (!pool || pool.length === 0) return ["How do you feel about this area?"];
+            const shuffled = [...pool];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled.slice(0, 8);
+        }
+
+        function updateProgressFill() {
+            const percent = ((currentIdx + 1) / currentQuestions.length) * 100;
+            document.getElementById("progress").style.width = percent + "%";
+        }
+
+        function displayCurrentQuestion() {
+            if (currentIdx < currentQuestions.length) {
+                document.getElementById("question").innerText = currentQuestions[currentIdx];
+                updateProgressFill();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function handleAnswer(val) {
+            totalScore += val;
+            currentIdx++;
+            displayCurrentQuestion();
+        }
+
+        function finishQuiz() {
+            document.getElementById("quiz").style.display = "none";
+            document.getElementById("result").style.display = "block";
+            const avgRaw = totalScore / currentQuestions.length;
+            const scoreOutOf10 = Math.min(10, Math.max(0, Math.round((avgRaw / 3) * 10)));
+            document.getElementById("score-display").innerHTML = `${scoreOutOf10}<span style="font-size:1.8rem;">/10</span>`;
+            
+            const categoryNames = {
+                mood: "Emotional Health", placement: "Career Readiness", education: "Academic Performance",
+                gaming: "Gaming Habits", social: "Social Intelligence", health: "Physical Wellness", confidence: "Self-Confidence"
+            };
+            const catTitle = categoryNames[activeType] || "Mental State";
+            
+            let level = "medium";
+            if (avgRaw <= 2.5) level = "low";
+            else if (avgRaw >= 6.5) level = "high";
+            
+            const levelMessages = {
+                low: "✅ Your mental state shows strong resilience. Keep nurturing your well-being with positive habits.",
+                medium: "📈 Moderate signals detected. Small daily improvements can elevate your mental state significantly.",
+                high: "🫂 Your responses suggest elevated mental strain. Consider speaking with a counselor or trusted person. You matter."
+            };
+            
+            const detailedAdvice = {
+                mood: "Practice mindfulness or journaling. Professional support can help if feelings persist.",
+                placement: "Break career goals into micro-steps. Seek mentorship to reduce anxiety.",
+                education: "Implement a structured study routine with breaks. Reach out to academic support.",
+                gaming: "Set screen time limits and find offline hobbies to restore balance.",
+                social: "Start with low-pressure social interactions. Therapy can help social anxiety.",
+                health: "Prioritize sleep, hydration, and light movement. Small changes add up.",
+                confidence: "Keep a 'wins' journal and practice self-compassion. You are capable."
+            };
+            
+            const finalMessage = `${levelMessages[level]}<br><br>💡 ${detailedAdvice[activeType] || "Focus on one small improvement today."}`;
+            document.getElementById("feedback").innerHTML = `<span class="feedback-title">${catTitle} Check</span>${finalMessage}`;
+        }
+
+        function startQuiz(categoryType) {
+            activeType = categoryType;
+            document.getElementById("category").style.display = "none";
+            document.getElementById("loading").style.display = "block";
+            
+            setTimeout(() => {
+                currentQuestions = getRandomQuestions(categoryType);
+                currentIdx = 0;
+                totalScore = 0;
+                document.getElementById("loading").style.display = "none";
+                document.getElementById("quiz").style.display = "block";
+                document.getElementById("result").style.display = "none";
+                displayCurrentQuestion();
+            }, 1200);
+        }
+
+        // RESTART: Same category, fresh questions (no going home)
+        function restartSameCategory() {
+            if (!activeType) {
+                // fallback: if no active, just reload home? but better to do nothing
+                document.getElementById("category").style.display = "block";
+                document.getElementById("quiz").style.display = "none";
+                document.getElementById("result").style.display = "none";
+                return;
+            }
+            // Fresh start with SAME category
+            document.getElementById("category").style.display = "none";
+            document.getElementById("result").style.display = "none";
+            document.getElementById("quiz").style.display = "none";
+            document.getElementById("loading").style.display = "block";
+            
+            setTimeout(() => {
+                currentQuestions = getRandomQuestions(activeType);
+                currentIdx = 0;
+                totalScore = 0;
+                document.getElementById("loading").style.display = "none";
+                document.getElementById("quiz").style.display = "block";
+                document.getElementById("result").style.display = "none";
+                displayCurrentQuestion();
+            }, 1000);
+        }
+
+        function goHome() {
+            activeType = "";
+            document.getElementById("category").style.display = "block";
+            document.getElementById("quiz").style.display = "none";
+            document.getElementById("result").style.display = "none";
+            document.getElementById("loading").style.display = "none";
+        }
+
+        // Event Listeners
+        document.querySelectorAll('.category-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const type = card.getAttribute('data-type');
+                if (type) startQuiz(type);
+            });
+        });
+
+        document.querySelectorAll('.answer-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const val = parseInt(btn.getAttribute('data-val'), 10);
+                if (!isNaN(val)) handleAnswer(val);
+            });
+        });
+
+        document.getElementById('homeBtnHeader').addEventListener('click', (e) => {
+            e.preventDefault();
+            goHome();
+        });
+        
+        // RESTART BUTTON: does NOT go home, just resets current category assessment
+        document.getElementById('restartBtnHeader').addEventListener('click', (e) => {
+            e.preventDefault();
+            if (activeType) {
+                restartSameCategory();
+            } else {
+                // if on home page, restart does nothing but reload home is fine
+                goHome();
+            }
+        });
+        
+        document.getElementById('newAssessmentBtn').addEventListener('click', () => {
+            if (activeType) restartSameCategory();
+            else goHome();
+        });
+        
+        document.getElementById('homeFromResultBtn').addEventListener('click', () => {
+            goHome();
+        });
+    </script>
+</body>
+</html>
